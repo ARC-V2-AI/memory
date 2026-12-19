@@ -1,0 +1,54 @@
+[project]
+name = "arc-v2-memory"
+version = "0.2.0"
+description = "Persistent identity, personality, knowledge and experience layer for ARC V2"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "ARC-V2-AI" }]
+keywords = ["arc", "agent-memory", "sqlite", "local-first", "rag"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "arc-v2-service-runner",
+    "fastapi>=0.142.2",
+    "uvicorn>=0.54.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["arc-v2-inference-client"]
+test = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv.sources]
+arc-v2-service-runner = { git = "https://github.com/ARC-V2-AI/service-runner.git" }
+arc-v2-inference-client = { git = "https://github.com/ARC-V2-AI/inference-client.git" }
+
+[tool.arc.service]
+id = "memory"
+module = "arc_v2_memory.service"
+name = "ARC Memory"
+description = "Persistent identity, personality, knowledge and experience for ARC V2."
+restart = "on-failure"
+health = "restart"
+depends = []
+system_dependencies = []
+
+[tool.setuptools.package-data]
+arc_v2_memory = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

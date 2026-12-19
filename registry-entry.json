@@ -1,0 +1,17 @@
+{
+  "services": {
+    "memory": {
+      "repository": "https://github.com/ARC-V2-AI/memory.git",
+      "ref": "main",
+      "metadata": {
+        "module": "arc_v2_memory.service",
+        "name": "ARC Memory",
+        "description": "Persistent identity, personality, knowledge and experience for ARC V2.",
+        "restart": "on-failure",
+        "health": "restart",
+        "depends": [],
+        "system_dependencies": []
+      }
+    }
+  }
+}
